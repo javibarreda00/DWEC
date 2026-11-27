@@ -112,12 +112,33 @@ function comprobarCorreos() {
 // ============================================================
 
 form.addEventListener("submit", (e) => {
-  // TODO 1: e.preventDefault(), para que no se envíe todavía.
-  // TODO 2: coge todos los campos: e.target.querySelectorAll("input, select, textarea").
-  // TODO 3: recórrelos con forEach. Si campo.checkValidity() es true, quitarError(campo);
-  //         si no, mostrarError(campo, mensajeDe(campo)) y apúntate el primero que falla.
-  // TODO 4: si alguno ha fallado, pon el foco en el primero (focus()) y no sigas (return).
-  // TODO 5: si todo está bien, envíalo de verdad: e.target.submit().
+ e.preventDefault();
+ console.log("submit:empiezo a validar");
+
+ comprobarCorreos();
+ // Dentro de una flecha, this NO es el formulario: uso e.target
+  const campos = e.target.querySelectorAll("input, select, textarea");
+  let primerError = null;
+
+  campos.forEach((campo) => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    } else {
+      mostrarError(campo, mensajeDe(campo));
+      console.log("Error en:", campo.id, "→", mensajeDe(campo));
+      if (primerError === null) {
+        primerError = campo;                                 // me apunto solo el primero
+      }
+    }
+  });
+
+  if (primerError !== null) {
+    primerError.focus();                                     // el foco va al primero que falla
+    return;                                                  // no sigo: no se envía
+  }
+
+  console.log("Todo correcto: envío el formulario");
+  e.target.submit();                                         // envío de verdad (no vuelve a lanzar "submit")
 });
 
 
