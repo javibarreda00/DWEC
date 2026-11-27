@@ -165,3 +165,13 @@ campoNivel.addEventListener("input", () => {
     }
   });
 });
+
+//El error desaparece en cuanto el campo se corrige
+//input salta también en radio, checkbox y select en los navegadaores actuales.
+form.querySelectorAll("input, select, textarea").forEach((campo) => {
+  campo.addEventListener("input", () => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
