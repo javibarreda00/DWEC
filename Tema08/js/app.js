@@ -146,27 +146,13 @@ form.addEventListener("submit", (e) => {
 // Ejercicio 5 · Eventos de los campos
 // ============================================================
 
-// TODO: el contador de la textarea: con el evento "input" de #comentarios, escribe en #contador
-//       cuántos caracteres lleva (value.length).
+//Contador de caracteres en textarea
+campoComentarios.addEventListener("input", () => {
+  textoContador.textContent = campoComentarios.value.length;
+});
 
-// TODO: el nivel: con el evento "input" de #nivel, escribe su valor en #valorNivel.
+//Valor del range en su <output>
+campoNivel.addEventListener("input", () => {
+  textoNivel.textContent = campoNivel.value;
+});
 
-// TODO: comprobarCorreos(): si #email2 no está vacío y no coincide con #email, ponle un error propio con
-//       setCustomValidity("Los dos correos no coinciden."); si coincide, quítaselo con setCustomValidity("").
-//       Llámala en el evento "input" de los dos correos y también al empezar la validación del submit.
-
-// TODO: que el error desaparezca en cuanto se corrige: a cada campo, un "input" que llame a quitarError()
-//       si campo.checkValidity() ya es true.
-
-// TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
-
-
-// ============================================================
-// Ejercicio 6 · Resumen con FormData
-// ============================================================
-
-// TODO: con el evento "click" de #verResumen:
-//       · const datos = new FormData(form);
-//       · recórrelo con for (const [campo, valor] of datos) y pinta un <li class="list-group-item"> por par
-//         en #resumen (createElement y textContent; si el valor está vacío, «(vacío)»);
-//       · escribe en #avisoResumen cuántos datos hay y por qué falta «Repite el correo».
