@@ -175,3 +175,40 @@ form.querySelectorAll("input, select, textarea").forEach((campo) => {
     }
   });
 });
+
+//Reset: quita errores y vuelve a poner contador y nivel
+form.addEventListener("reset", () => {
+  console.log("reset:limpio errores");
+  form.querySelectorAll("input, select, textarea").forEach((campo) => {
+    quitarError(campo);
+  });
+  campoEmail2.setCustomValidity("");
+  textoContador.textContent= "0";
+  textoNivel.textContent= "5";
+  listaResumen.textContent= "";
+  avisoResumen.textContent = "";
+});
+
+//Resumen con FormData
+
+botonResumen.addEventListener("click" , () => {
+  const datos = new FormData(form);
+  listaResumen.textContent = "";
+  let total= 0;
+
+  for (const [campo, valor] of datos) {
+    const li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between gap 3";
+    const nombre = document.createElement("strong");
+    nombre.textContent = campo;
+    const contenido = document.createElement("span");
+    contenido.textContent = valor === "" ? "(vacío)" : valor;
+    li.append(nombre,contenido);
+    listaResumen.append(li);
+    total++;
+  }
+  avisoResumen.textContent =
+    `${total} datos. «Repite el correo» no sale porque no tiene name, ` +
+    "y las condiciones solo salen si están marcadas.";
+  console.log("Resumen:", total, "datos");
+});
