@@ -74,14 +74,26 @@ const OBLIGATORIOS = {
   condiciones: "Tienes que aceptar las condiciones para completar la inscripción."
 
 };
-
+//Se devuelve el texto del error según que regla de validación falla
 function mensajeDe(campo) {
-  // TODO: mira campo.validity y devuelve el texto que toque:
-  //       · valueMissing → OBLIGATORIOS[campo.name || campo.id]
-  //       · typeMismatch → el de un correo mal escrito
-  //       · tooShort → «Escribe al menos N caracteres.» (campo.minLength)
-  //       · patternMismatch, rangeUnderflow o rangeOverflow → campo.title
-  //       · customError → campo.validationMessage (el de setCustomValidity)
+ const v = campo.validity;
+//Los radio y el email2 se identifican así porque el email2 no tiene name
+ if (v.valueMissing) {
+  return OBLIGATORIOS[campo.name || campo.id];
+}
+if (v.typeMismatch) {
+  return "Escribe un correo válido, por ejemplo nombre@gmail.es.";
+}
+if (v.tooShort) {
+  return `Escribe al menos ${campo.minLength} caracteres.`;
+}
+if(v.patternMismatch || v.rangeUnderflow || v.rangeOverflow) {
+  return campo.title;
+}
+if (v.customError) {
+  return campo.validationMessage;
+}
+return "Revisa este campo.";
 }
 
 
