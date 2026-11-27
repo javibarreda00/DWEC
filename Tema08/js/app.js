@@ -96,6 +96,15 @@ if (v.customError) {
 return "Revisa este campo.";
 }
 
+//Comprobar que los dos correos coinciden
+
+function comprobarCorreos() {
+  if (campoEmail2.value !== "" && campoEmail2.value !== campoEmail.value) {
+    campoEmail2.setCustomValidity("Los dos correos no coinciden.");
+  } else {
+    campoEmail2.setCustomValidity("");
+  }
+}
 
 // ============================================================
 // Ejercicio 4 · La validación al enviar
