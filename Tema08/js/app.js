@@ -156,3 +156,12 @@ campoNivel.addEventListener("input", () => {
   textoNivel.textContent = campoNivel.value;
 });
 
+//Los dos correos: al escribir en cualquiera de edllos se recomprueba y se refresca el error del segundo
+[campoEmail, campoEmail2].forEach((campo) => {
+  campo.addEventListener("input", () => {
+    comprobarCorreos();
+    if(campoEmail2.checkValidity()) {
+      quitarError(campoEmail2);
+    }
+  });
+});
