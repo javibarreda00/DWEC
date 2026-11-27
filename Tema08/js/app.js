@@ -45,10 +45,17 @@ function mostrarError(campo, mensaje) {
 }
 
 function quitarError(campo) {
-  // TODO: lo contrario de mostrarError(): quita "is-invalid" al campo, vacía su .invalid-feedback
-  //       y quítale "d-block".
-  //       Ojo con los radio: el error es de todo el grupo. Si campo.type es "radio", quita "is-invalid"
-  //       a todos los de su grupo: form.querySelectorAll(`[name="${campo.name}"]`).
+  if (campo.type === "radio") {
+    //El error es de todo el grupo: e quita a todos los radio con el mismo name
+    form.querySelectorAll(`[name="${campo.name}"]`).forEach((radio) => {
+    radio.classList.remove("is-invalid");
+    });
+  } else {
+    campo.classList.remove("is-invalid");
+  }
+  const aviso = campo.closest(".mb-3").querySelector(".invalid-feedback");
+  aviso.textContent = "";
+  aviso.classList.remove("d-block");
 }
 
 
@@ -59,7 +66,7 @@ function quitarError(campo) {
 // El texto de cada campo obligatorio cuando está vacío. La clave es el name (o el id, si no tiene name)
 const OBLIGATORIOS = {
   nombre: "Escribe tu nombre y apellidos."
-  // TODO: email, email2, nacimiento, modalidad, taller y condiciones
+  // TODO: email, email2, nacimiento, modalidad, taller y
 };
 
 function mensajeDe(campo) {
