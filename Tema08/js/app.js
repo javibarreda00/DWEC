@@ -20,9 +20,9 @@ const form = document.querySelector("#inscripcion");
 const campoEmail = document.querySelector("#email");
 const campoEmail2 = document.querySelector("#email2");
 const campoComentarios = document.querySelector("#comentarios");
-const campoNivel = document.querySelector("#comentarios");
+const campoNivel = document.querySelector("#nivel");
 const textoContador = document.querySelector("#contador");
-const textoNivel = document.querySelector("#valorNivel1");
+const textoNivel = document.querySelector("#valorNivel");
 const botonResumen = document.querySelector("#verResumen");
 const avisoResumen = document.querySelector("#avisoResumen");
 const listaResumen = document.querySelector("#resumen");
@@ -198,7 +198,7 @@ botonResumen.addEventListener("click" , () => {
 
   for (const [campo, valor] of datos) {
     const li = document.createElement("li");
-    li.className = "list-group-item d-flex justify-content-between gap 3";
+    li.className = "list-group-item d-flex justify-content-between gap-3";
     const nombre = document.createElement("strong");
     nombre.textContent = campo;
     const contenido = document.createElement("span");
