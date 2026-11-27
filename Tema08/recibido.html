@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscripción recibida · [Tu nombre]</title>
+  <title>Inscripción recibida · Javier Barreda Zurera</title>
 
   <!-- CSS de Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -16,7 +16,7 @@
 
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> Javier Barreda Zurera</span>
       <span class="navbar-text">Tarea 8 · DWEC</span>
     </div>
   </nav>
@@ -31,11 +31,23 @@
   <main class="container mb-5">
     <section class="card shadow-sm">
       <div class="card-body">
-        <!-- TODO (ejercicio 3):
-             · un párrafo #consulta donde se verá la parte de la URL que empieza por ?
-             · una tabla de Bootstrap con dos columnas, «Campo (name)» y «Valor», y el <tbody id="datos"> vacío
-             · un enlace «Volver al formulario» a index.html -->
+        <!--Aquí se escribe la parte de la URL que empieza con ?-->
+        <p class="mb-3">Consulta recibida: <code id="consulta"></code></p>
+        <!--Aviso que muestra si no llega ningún dato-->
+        <div id="aviso" class="alert alert-warning d-none" role="alert">No ha llegado ningún dato. Rellena los campos del formulario</div>
       </div>
+      <!--Tabla recibido.js añade una fila por cada dato-->
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">Campo (name)</th>
+            <th scope="col">Valor</th>
+          </tr>
+        </thead>
+        <tbody id="datos"></tbody>
+      </table>
+      <a href="index.html" class="btn btn-primary"><i class="bi bi-arrow-left"></i>Volver al formulario</a>
+    </div>
     </section>
   </main>
 
