@@ -64,7 +64,7 @@
                          title="Solo letras, espacios y guiones.">
                   <div class="invalid-feedback"></div>
                 </div>
-
+                <!--Correo y repetir corrreo con rejilla-->
                 <div class="row">
                   <div class="col-12 col-md-6 mb-3">
                     <label for="email" class="form-label">Correo Electrónico *</label>
@@ -78,8 +78,20 @@
                  </div>
                 </div>
 
-                
-              </fieldset>
+                <!--Teléfono y fecha de nacimiento-->
+                <div class="row">
+                  <div class="col-12 col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Teléfono(opcional)</label>
+                    <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel" pattern="[0-9]{9}" title="Nueve cifras sin espacios.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="col-12 col-md-6 mb-3">
+                    <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
+                    <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday" required min="1940-01-01" max="2010-12-31" title="Una fecha entre el 1 de enero de 1940 y el 31 de diciembre de 2010.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                 </div>
+                </fieldset>
 
               <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
                          con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
