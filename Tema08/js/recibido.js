@@ -1,8 +1,3 @@
-/*
-  Tarea 8 · DWEC · [Tu nombre y apellidos]
-  recibido.html: lee lo que ha llegado por GET y lo pinta en la tabla.
-  En una web real esto lo haría el servidor; aquí lo hacemos en el navegador para verlo.
-*/
 
 console.log("recibido.js cargado");
 
@@ -12,9 +7,38 @@ console.log("Ha llegado:", location.search);
 // URLSearchParams la separa en pares nombre → valor y decodifica las tildes y los espacios.
 // El modelo: un dato suelto, por su name
 const parametros = new URLSearchParams(location.search);
-console.log("nombre =", parametros.get("nombre"));
+const parrafoConsulta = document.querySelector("#consulta");
+const cuerpoTabla = document.querySelector("#datos");
+const aviso = document.querySelector("#aviso");
 
-// TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
-// TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
-//       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
-// TODO: si no ha llegado ningún dato, muestra un aviso en la página.
+// 1. La consulta tal cual, o nada si no hay
+parrafoConsulta.textContent = location.search || "(nada)";
+
+//2. Una fila por cada dato
+let total = 0;
+for (const [campo,valor] of parametros) {
+  const fila = document.createElement("tr");
+
+  const celdaCampo = document.createElement("th");
+  celdaCampo.scope= "row";
+  celdaCampo.textContent = campo;
+
+//textContent: son datos de fuera, nada de innerHTML
+
+const celdaValor = document.createElement("td");
+celdaValor.textContent = valor === "" ? "(vacío)" : valor;
+
+fila.append(celdaCampo, celdaValor);
+cuerpoTabla.append(fila);
+total ++;
+}
+console.log("Datos recibidios:", total);
+
+// 3.Si no ha llegado nada, se muestra el aviso
+
+if(total === 0) {
+  aviso.classList.remove("d-none");
+}
+
+
+
