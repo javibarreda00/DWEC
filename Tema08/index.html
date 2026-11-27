@@ -31,7 +31,7 @@
   <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> Javier Barreda Zurera</span>
       <span class="navbar-text">Tarea 8 · DWEC</span>
     </div>
   </nav>
@@ -157,15 +157,29 @@
         </section>
       </div>
 
-      <!-- TODO (ejercicio 6): una tarjeta «Resumen antes de enviar» con el botón #verResumen,
-                                el párrafo #avisoResumen y la lista #resumen. -->
+      <!--Columna de resumen del ejercicio 6-->
+      <div class="col-12 col-lg-5">
+        <section class="card shadow-sm">
+          <div class="card-header"><i class="bi bi-list-ul"></i>Resumen antes de enviar</div>
+          <div class="card-body">
+            <p class="small text-body-secondary">
+              Lo que el formulario enviaría ahora mismo, sacado con <code>new FormData(form)</code>
+            </p>
+            <button type="button" id="verResumen" class="btn btn-outline-primary btn-sm mb-3">
+              <i class="bi bi-eye"></i> Ver resumen
+            </button>
+            <p id="avisoResumen" class="small text-body-secondary"></p>
+            <ul id="resumen" class="list-group"></ul>
+          </div>
+        </section>
+      </div>
 
     </div>
   </main>
 
   <footer class="bg-body-tertiary border-top py-3">
     <div class="container small text-body-secondary">
-      [Tu nombre y apellidos] · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
+      Javier Barreda Zurera · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
     </div>
   </footer>
 
