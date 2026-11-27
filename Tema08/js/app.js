@@ -14,7 +14,21 @@
 
 console.log("app.js cargado");
 
+//Adicción de referencias al DOM (se buscan una sola vez) ----
+
 const form = document.querySelector("#inscripcion");
+const campoEmail = document.querySelector("#email");
+const campoEmail2 = document.querySelector("#email2");
+const campoComentarios = document.querySelector("#comentarios");
+const campoNivel = document.querySelector("#comentarios");
+const textoContador = document.querySelector("#contador");
+const textoNivel = document.querySelector("#valorNivel1");
+const botonResumen = document.querySelector("#verResumen");
+const avisoResumen = document.querySelector("#avisoResumen");
+const listaResumen = document.querySelector("#resumen");
+
+
+
 
 
 // ============================================================
