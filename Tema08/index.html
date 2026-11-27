@@ -92,12 +92,26 @@
                   </div>
                  </div>
                 </fieldset>
+              <!--Segundo Fieldset-->
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
+                <!--Modalidad select con primera opción vacía-->
+                <div class="mb-3">
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select id="modalidad" name="modalidad" class="form-select" required>
+                    <option value="">Elige una modalidad:</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="online">Online</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
 
-              <!-- TODO: un segundo <fieldset> «Tu inscripción» con la modalidad (select), el taller (tres radio
-                         con el mismo name), el nivel de JavaScript (range con su <output>), los comentarios
-                         (textarea con su contador) y la casilla de las condiciones. -->
 
-              <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
+
+
+
+
+              </fieldset>
 
             </form>
           </div>
