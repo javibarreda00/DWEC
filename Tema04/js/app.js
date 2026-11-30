@@ -339,18 +339,136 @@ function badgesDoWhile() {
   
 }
  
+//1. Métodos nuevos en un objeto (como esMayorDeEdad)
+
+//Van dentro de estudiante (~línea 31-45) o de alumno (~línea 272-297), con coma entre métodos y function, nunca flecha.
 
 
+// Devuelve texto
+//nombreCompleto: function () {
+  //return this.nombre + " " + this.apellidos;
+//},
+
+// Devuelve true/false con un parámetro
+//esMayorQue: function (anios) {
+  //return this.edad > anios;
+//},
+
+// Cuántos años faltan para algo
+//aniosParaJubilarse: function () {
+  //return 67 - this.edad;
+//},
+
+// Comparar una propiedad
+//estaEnCurso: function (curso) {
+  //return this.curso === curso;
+//}
+
+//2. Ordenar (ordenarPorPrecio, ~línea 205)
+
+//Solo cambia el return del sort (y el mensaje y el log):
+
+//js
+//return a.precio - b.precio;                       // precio ascendente
+//return b.precio - a.precio;                       // precio descendente
+//return a.nombre.localeCompare(b.nombre);          // nombre A-Z
+//return b.nombre.localeCompare(a.nombre);          // nombre Z-A
+//return a.categoria.localeCompare(b.categoria);    // por categoría
+//return a.nombre.length - b.nombre.length;         // por longitud del nombre
+
+//Una variante más difícil: por categoría y, si coinciden, por precio:
+
+//js
+//if (a.categoria !== b.categoria) {
+  //return a.categoria.localeCompare(b.categoria);
+//}
+//return a.precio - b.precio;
 
 
+//3.Cambiar el filtro
+
+//return producto.precio < 30;                                    // baratos
+//return producto.precio >= 20 && producto.precio <= 60;          // rango (y)
+//return producto.categoria === "Periféricos" ||
+       //producto.categoria === "Audio";                          // una u otra (o)
+//return producto.categoria !== "Accesorios";                     // todas menos una
+//return producto.nombre.toLowerCase().includes("a");             // el nombre contiene algo
+//return producto.nombre.length > 15;                             // por longitud
 
 
+//Parecido pero con map, que transforma en vez de filtrar:
 
+//js
+//const nombres = productos.map(function (p) {
+  //return p.nombre;
+//});
+// precios con IVA
+//const conIva = productos.map(function (p) {
+  //return p.precio * 1.21;
+//});
 
+//4. Más cosas sobre las notas (dentro de alumno)
 
+//js
+//notaMinima: function () {
+  //if (this.notas.length === 0) {
+    //return 0;
+  //}
+  //return Math.min(...this.notas);
+//},
 
+//aprobadas: function () {
+  //return this.notas.filter(function (nota) {
+    //return nota >= 5;
+  //});
+//},
 
+//cuantasSuspensas: function () {
+  //return this.notas.filter(function (nota) {
+    //return nota < 5;
+  //}).length;
+//},
 
+//haAprobadoTodo: function () {
+  //return this.notas.filter(function (nota) {
+    //return nota < 5;
+  //}).length === 0;
+//},
+
+//suma: function () {
+  //return this.notas.reduce(function (total, nota) {
+    //return total + nota;
+  //}, 0);
+//}
+
+//5. Variantes de map, filter y reduce (ejercicio 5)
+//js
+//n * 3                       // map: triples
+//n * n                       // map: cuadrados
+//n % 2 !== 0                 // filter: impares
+//n > 5                       // filter: mayores que 5
+//n % 3 === 0                 // filter: múltiplos de 3
+
+//Reduce con otra operación (el valor inicial cambia):
+
+//js
+//const producto = numeros.reduce(function (total, n) {
+  //return total * n;
+//}, 1);   // empieza en 1, no en 0
+
+//6. Variantes con arrays de texto (ejercicios 2 y 6)
+//js
+//colores.unshift("negro");                      // añade al PRINCIPIO
+//colores.reverse();                             // da la vuelta (muta)
+//colores.sort();                                // alfabético (muta)
+//ciudades.slice(0, 3);                          // las 3 primeras, no cambia nada
+//ciudades.splice(1, 3);                         // quita 3 desde la posición 1, sí cambia
+//ciudades.splice(2, 0, "Ronda");                // inserta sin quitar nada
+//ciudades.push("Ronda");                        // añade al final
+//ciudades.filter(function (c) {
+  //return c.startsWith("C");                    // las que empiezan por C
+//});
+//ciudades.indexOf("Jaén");                      // posición, o -1
 
 
 

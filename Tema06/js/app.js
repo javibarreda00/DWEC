@@ -33,7 +33,7 @@ function comoTexto(lista) {
 
 const estudiante = {
 
-  nombre:"Javi",
+  nombre:"Javier",
   apellidos:"Barreda Zurera",
   edad:25,
   curso:"2ºDAW",
@@ -41,6 +41,10 @@ const estudiante = {
    return "Soy " + this.nombre + " " + this.apellidos +
    ", tengo " + this.edad + " años y estudio " + this.curso + ".";
 
+  },
+
+  MayorEdad: function() {
+   return this.edad >= 18;
   }
 
 }; 
@@ -67,8 +71,11 @@ function verFicha() {
   const frase = document.createElement("p");
   frase.classList.add("mt-2" , "fst-italic");
   frase.textContent = estudiante.presentarse();
+  const mayor = document.createElement("p");
+  mayor.textContent = estudiante.MayorEdad() ? "Es mayor de edad" : "Es menor de edad";
+  
 
-  salida.append(ul, frase);
+  salida.append(ul, frase, mayor);
   console.log("Ejercicio 1: ficha ->", estudiante);
 
 
@@ -202,25 +209,25 @@ console.log("Ejercicio 3:todos ->", productos.length, "productos");
 function ordenarPorPrecio() {
   const copia = [...productos];
   copia.sort(function (a,b) {
-    return a.precio - b.precio;
+    return b.precio - a.precio;
 
 
   });
 
   pintarProductos(copia);
-  document.querySelector("#mensaje3").textContent = "Ordenados de más baratos a más caro.";
+  document.querySelector("#mensaje3").textContent = "Ordenados de más caro a más barato.";
   console.log("Ejercicio 3: ordenados por precio ->", copia);
 }
 
 function filtrarCaros() {
   const caros = productos.filter(function (producto) {
-  return producto.precio > 50;
+  return producto.categoria === "Periféricos";
 
   });
 
   pintarProductos(caros);
-  document.querySelector("#mensaje3").textContent = "Hay " + caros.length + " productos de más de 50 euros.";
-  console.log("Ejercicio 3: filtro (>50) ->", caros);
+  document.querySelector("#mensaje3").textContent = "Hay " + caros.length + " productos Periféricos.";
+  console.log("Ejercicio 3: filtro (Periféricos) ->", caros);
 
 
 
@@ -293,7 +300,16 @@ return true;
       return total + nota;
     }, 0);
     return suma / this.notas.length;
+  },
+
+  NotaMaxima: function() {
+    if (this.notas.length === 0) {
+      return 0;
+    }
+  return Math.max(...this.notas);  
   }
+
+  
   
 };
 
@@ -317,10 +333,11 @@ function mostrarNotas() {
  });
 
  const media = document.querySelector("#media");
- if (alumno.notas.lenght === 0) {
+ if (alumno.notas.length === 0) {
   media.textContent = "Aún no hay notas puestas";
- } else{
-  media.textContent = "Media de " + alumno.notas.length + "notas: " + alumno.media().toFixed(2);
+ } else {
+  media.textContent = "Media de " + alumno.notas.length + " notas: " + alumno.media().toFixed(2) + ". La nota máxima es: " +
+  alumno.NotaMaxima();
  }
  console.log("Ejercicio 4: notas ->", comoTexto(alumno.notas));
 }
