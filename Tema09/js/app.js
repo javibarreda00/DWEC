@@ -104,6 +104,22 @@ soloCifras.addEventListener("keydown", (e) => {
     aviso2.textContent = "";
    }
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    limpiarRegistro1();
+    registro3.textContent = "";
+    ultimoEvento = null;
+    teclas.value = "";
+    tecla.textContent = "_";
+    codigo.textContent = "_";
+    marcar(etiquetaMayus, false);
+    marcar(etiquetaCtrl, false);
+    marcar(etiquetaAlt, fale);
+    console.log("Ejercicio 2 · Esc: registros y teclas limpiados");
+  }
+});
+
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
 // ============================================================
