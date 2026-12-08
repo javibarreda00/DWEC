@@ -72,6 +72,11 @@ document.querySelector("#limpiar1").addEventListener("click", () => limpiarRegis
 const teclas = document.querySelector("#teclas");
 const tecla = document.querySelector("#tecla");
 const codigo = document.querySelector("#codigo");
+const etiquetaMayus = document.querySelector("#mayus");
+const etiquetaCtrl = document.querySelector("#ctrl");
+const etiquetaAlt = document.querySelector("#alt");
+const soloCifras = document.querySelector("#soloCifras");
+const aviso2 = document.querySelector("#aviso2");
 
 // Ya está hecha: enciende (verde) o apaga la etiqueta de una tecla modificadora
 function marcar(etiqueta, pulsada) {
