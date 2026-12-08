@@ -207,6 +207,22 @@ formIdea.addEventListener("submit", (e) => {
 
 ideas.addEventListener("input", () => idea.classList.remove("is-invalid"));
 
+ideas.addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (li === null) {
+    return;
+  }
+  if (e.target.classList.contains("btn-close")) {
+    li.remove();
+    console.log("Ejercicio 4 · idea borrada");
+  } else {
+    li.classList.toggle("text-decoration-line-through");
+    li.classList.toggle("text-bg-light");
+    console.log("Ejercicio 4 · idea tachada")
+  }
+  actualizrTotal();
+});
+
 
 actualizarTotal();
 
