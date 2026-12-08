@@ -240,17 +240,25 @@ const REGLAS = {
   correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
 };
 
-// TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
-//       · el campo es e.target y su expresión, REGLAS[e.target.id];
-//       · escribe la expresión en #patron con String();
-//       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
-//       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+const comprobador = document.querySelector("#comprobador");
+const patron = document.querySelector("#patron");
 
-// TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
-//       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
-//       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
-//       · el total en #aviso5: «Teléfonos ocultados: 3.».
-//       Después prueba a quitar la g: ¿qué cambia?
+comprobador.addEventListener("input", (e) => {
+  const campo = e.target;
+  const regla = REGLAS[campo.id];
+  if (regla === undefined) {
+    return;
+  }
+  patron.textContent = String(regla);
+  if(campo.value.trim() === "") {
+    campo.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+  const valido = regla.test(campo.value);
+  campo.classList.toggle("is-valid", valido);
+  campo.classList.toggle("is-invalid", !valido);
+  console.log(`Ejercicio 5 · ${campo.id}: ${campo.value} → ${valido ? "válido" : "no válido"}`);
+});
 
 
 // ============================================================
