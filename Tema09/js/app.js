@@ -167,6 +167,7 @@ caja.addEventListener("click", (e) => {
 
 const ideas = document.querySelector("#ideas");
 const idea = document.querySelector("#idea");
+const formIdea = document.querySelector("#formIdea");
 
 // Ya está hecha: cuenta las ideas tachadas y escribe «1 de 3» en #totalIdeas
 function actualizarTotal() {
@@ -174,11 +175,20 @@ function actualizarTotal() {
   document.querySelector("#totalIdeas").textContent = `${hechas} de ${ideas.children.length}`;
 }
 
-// TODO: crea un <li> como los del HTML (copia sus clases) con un <span class="flex-grow-1"> para el texto y un
-//       <button type="button" class="btn-close" aria-label="Borrar">, y añádelo a #ideas.
-//       Ojo: sin addEventListener. De los clics ya se encarga la lista.
-function crearIdea(texto) {
 
+function crearIdea(texto) {
+  const li = document.createElement("li");
+  li.classList.add("list-group-item", "d-flex", "align-items-center", "gap-2");
+  const span = document.createElement("span");
+  span.classList.add("flex-grow-1");
+  span.textContent = texto;
+  const cerrar = document.createElement("button");
+  cerrar.type = "button";
+  cerrar.classList.add("btn-close");
+  cerrar.setAttribute("aria-label", "Borrar");
+  li.append(span, cerrar);
+  ideas.append(li);
+  console.log(`Ejercicio 4 · idea creada: ${texto}`);
 }
 
 // TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
