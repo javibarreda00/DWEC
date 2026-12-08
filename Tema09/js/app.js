@@ -260,6 +260,21 @@ comprobador.addEventListener("input", (e) => {
   console.log(`Ejercicio 5 · ${campo.id}: ${campo.value} → ${valido ? "válido" : "no válido"}`);
 });
 
+const texto5 = document.querySelector("#texto5");
+const resultado5 = document.querySelector("#resultado5");
+const aviso5 = document.querySelector("#aviso5");
+
+document.querySelector("#ocultar").addEventListener("click", () => {
+  const telefonos = /[6789][0-9]{8}/g;
+  const texto = texto5.value;
+  const encontrados = texto.match(telefonos);
+  const total = encontrados === null ? 0 : encontrados.length;
+
+  resultado5.textContent = texto.replace(telefonos, "*********");
+  aviso5.textContent = `Telefonos ocultados: ${total}.`;
+  console.log(`Ejercicio 5 · telefonos ocultados: ${total}`);
+});
+
 
 // ============================================================
 // Ejercicio 6 · Preferencias en cookies
