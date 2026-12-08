@@ -45,10 +45,10 @@ btnPropiedad.onclick = () => anotar1("propiedad .onclick", "primer manejador de 
 btnPropiedad.onclick = () => anotar1("propiedad .onclick", "segundo manejador de eventos");
 
 const btnListener = document.querySelector("#btnListener");
-btnListener.addEventListener("click", () => anotar1("addEventListener", "primer mqjanador de eventos"));
+btnListener.addEventListener("click", () => anotar1("addEventListener", "primer manejador de eventos"));
 btnListener.addEventListener("click", () => anotar1("addEventListener", "segundo manejador de eventos"));
 
-const btnUnaVez = document.querySelector("btnUnaVez");
+const btnUnaVez = document.querySelector("#btnUnaVez");
 btnUnaVez.addEventListener("click", (e) => {
 console.log("Ejercicio 1 · target:", e.target, "| currentTarget:", e.currentTarget);
 anotar1("once", "solo responde al primer click");
@@ -62,7 +62,7 @@ function limpiarRegistro1() {
   console.log("Ejercicio 1 · registro vaciado");
 }
 
-document.querySelector("#limpiar1").addEventListener("click", limpiarRegistro1());
+document.querySelector("#limpiar1").addEventListener("click", () => limpiarRegistro1());
 
 
 // ============================================================
