@@ -84,18 +84,26 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key === " " ? "(espacio)" : e.key;
+  codigo.textContent = e.code;
+  marcar(etiquetaMayus, e.getModifierState("CapsLock"));
+  marcar(etiquetaCtrl, e.ctrlKey);
+  marcar(etiquetaAlt, e.altKey);
+  console.log(`Ejercicio 2 · key: ${e.key} · code: ${e.code}`);
+});
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
-
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
-
-
+soloCifras.addEventListener("keydown", (e) => {
+  const esCaracter = e.key.length === 1;
+  const esCifra = "0123456789".includes(e.key);
+  if (esCaracter && !esCifra && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault();
+    aviso2.textContent = `«${e.key}» no es una cifra: no se escribe.`;
+    console.log(`Ejercicio 2 · tecla cancelada: ${e.key}`);
+   } else {
+    aviso2.textContent = "";
+   }
+});
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
 // ============================================================
