@@ -21,6 +21,7 @@ const campoEmail = document.querySelector("#email");
 const campoEmail2 = document.querySelector("#email2");
 const campoComentarios = document.querySelector("#comentarios");
 const campoNivel = document.querySelector("#nivel");
+const campoNombre = document.querySelector("#nombre"); 
 const textoContador = document.querySelector("#contador");
 const textoNivel = document.querySelector("#valorNivel");
 const botonResumen = document.querySelector("#verResumen");
@@ -68,6 +69,7 @@ const OBLIGATORIOS = {
   nombre: "Escribe tu nombre y apellidos.",
   email: "Esribe tu correo electrónico.",
   email2: "Repite el correo electrónico.",
+  cp: "Escribe tu código postal",
   nacimiento: "Indica tu fecha de nacimiento.",
   modalidad: "Elige una modadlidad.",
   taller: "Elige un taller para la tarde.",
@@ -105,6 +107,14 @@ function comprobarCorreos() {
     campoEmail2.setCustomValidity("");
   }
 }
+function comprobarNombre() {                                  // ← NUEVA
+  const palabras = campoNombre.value.trim().split(/\s+/);
+  if (campoNombre.value.trim() !== "" && palabras.length < 2) {
+    campoNombre.setCustomValidity("Escribe al menos dos palabras: nombre y apellido.");
+  } else {
+    campoNombre.setCustomValidity("");
+  }
+}
 
 // ============================================================
 // Ejercicio 4 · La validación al enviar
@@ -116,6 +126,7 @@ form.addEventListener("submit", (e) => {
  console.log("submit:empiezo a validar");
 
  comprobarCorreos();
+ comprobarNombre();
  // Dentro de una flecha, this NO es el formulario: uso e.target
   const campos = e.target.querySelectorAll("input, select, textarea");
   let primerError = null;
@@ -165,6 +176,12 @@ campoNivel.addEventListener("input", () => {
     }
   });
 });
+campoNombre.addEventListener("input", () => {                 // ← NUEVO
+  comprobarNombre();
+  if (campoNombre.checkValidity()) {
+    quitarError(campoNombre);
+  }
+});
 
 //El error desaparece en cuanto el campo se corrige
 //input salta también en radio, checkbox y select en los navegadaores actuales.
@@ -182,6 +199,9 @@ form.addEventListener("reset", () => {
   form.querySelectorAll("input, select, textarea").forEach((campo) => {
     quitarError(campo);
   });
+  campoEmail2.setCustomValidity("");
+  campoNombre.setCustomValidity("");                          // ← NUEVA
+  textoContador.textContent= "0";
   campoEmail2.setCustomValidity("");
   textoContador.textContent= "0";
   textoNivel.textContent= "5";
