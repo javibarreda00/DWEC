@@ -310,20 +310,56 @@ function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
-function mostrarPreferencias() {
 
+function mostrarPreferencias() {
+const nombre = leerCookie("nombre");
+const tema = leerCookie("tema");
+
+aplicarTema(tema);
+document.querySelector(tema === "oscuro" ? "#temaOscuro" : "#temaClaro").checked = true;
+nombre6.value = nombre === null ? "" : nombre;
+
+if (nombre === null) {
+  saludo.textContent = "No hay preferencias guardadas.";
+} else {
+  saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+}
+verCookies.textContent = document.cookie === "" ? "(vacío)" : document.cookie;
+console.log(`Ejercicio 6 · nombre: ${nombre} · tema: ${tema}`);
 }
 
-// TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
-//       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
-//       y llama a mostrarPreferencias().
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombre = nombre6.value.trim();
+  if (nombre === "") {
+    nombre6.classList.add("is-invalid");
+    console.log("Ejercicio 6 · nombre vacio, no se guardan preferencias");
+    return;
+  }
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+  nombre6.classList.remove("is-invalid");
+  const tema = document.querySelector("[name='tema']:checked").value;
+  guardarCookie("nombre", nombre);
+  guardarCookie("tema", tema);
+  console.log("Ejercicio 6 · cookies guardadas");
+  mostrarPreferencias();
+});
+
+// Al escribir se quita el aviso de error
+nombre6.addEventListener("input", () => nombre6.classList.remove("is-invalid"));
+
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+  formPrefs.reset();
+  nombre6.classList.remove("is-invalid");
+  console.log("Ejercicio 6 · cookies borradas");
+  mostrarPreferencias();
+});
 
 // Al cargar la página: lo que haya guardado de la otra vez
+
+
+
+
 mostrarPreferencias();
