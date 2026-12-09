@@ -1,18 +1,10 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Javier Barreda Zurera · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+
+Esta carpeta contiene el Laboratorio de eventos correspondiente del tema 9: una página con seis cards (eventos, teclado, captura y burbujeo, delegación, expresiones regulares y cookies). Todo el JavaScript está en js/app.js. Para probarla, abro la carpeta en VS Code, pulso Go Live y dejo la consola abierta (F12).
 
 ## Capturas
 
@@ -20,40 +12,36 @@
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
-
+Nada más cargar se ve mi nombre en la navbar y las seis cards. El ejercicio 6 dice "vacío" en el document.cookie porque aún no hay preferencias de cookies definidos.
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+Con .onclick sale una sola línea porque es una única propiedad: la segunda asignación sustituye a la primera. Con addEventListener salen dos, porque los manejadores se acumulan en una lista. En el teclado, e.key cambia con Mayús («a» / «A») y e.code no («KeyA»); en la casilla de cifras, preventDefault() cancela la tecla y se muestra el aviso.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
 <img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+Al pulsar en «interior» con la captura activada, el orden es: captura en exterior, medio e interior, y luego burbujeo en interior, medio y exterior. e.target siempre es «interior» (donde se hizo el clic) y e.currentTarget cambia: es la caja cuyo manejador se ejecuta. Con «Parar en medio», el burbujeo termina en «medio» y «exterior» no se entera. Las ideas nuevas se tachan sin haberles puesto ningún manejador, porque el clic burbujea hasta la lista.
 
 ### d) Ejercicio 5: expresiones regulares
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+Hay campos correctos e incorrectos como por ejemplo, una matrícula con vocal que falla y el texto con los tres teléfonos ocultados. ^ y $ obligan a que la expresión cubra el texto entero. Sin la g, match() solo devuelve la primera coincidencia y replace() solo oculta el primer teléfono.
 
 ### e) Ejercicio 6: preferencias en cookies
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+Tras guardar mi nombre con el tema oscuro y recargar, la página sigue en oscuro y muestra un saludo. En document.cookie están nombre y tema, con el valor codificado (encodeURIComponent). Duran 30 días (max-age), valen para todo el sitio (path=/) y llevan SameSite=Lax. Para borrarlas se reescriben vacías con max-age=0.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+El burbujeo hace posible la delegación: como el clic sube del li a la lista, un único manejador en la ul se entera de todos los clics y, con e.target.closest("li"), sabe cuál fue. Gano menos código y menos manejadores, y las ideas nuevas funcionan sin engancharles nada. Comprobar un formato con una expresión regular en el navegador no basta, porque el usuario puede modificar el JavaScript o enviar los datos sin pasar por la página; la validación debe repetirse en el servidor. Además, un formato válido no garantiza que el dato exista. En una cookie guardaría preferencias poco sensibles, como el tema o el nombre; nunca contraseñas, datos bancarios ni datos personales delicados, porque viajan al servidor en cada petición y se pueden leer y modificar desde el navegador.
 
-## Fuentes
-
-- [Título de la página](https://enlace-a-la-fuente)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado Anthropic Claude para obtener un Readme más competente y definir correctamente lo que me pedía cada apartado, y he necesitado la IA para un entendimiento completo del ejercicio 5 y 6, ya que no sabía como moverme bien, aparte de correciones de pequeños errores en el resto de ejercicios que la IA me ha ayudado a corregir.
