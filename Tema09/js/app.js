@@ -296,11 +296,12 @@ const trozo = document.cookie.split("; ").find((c) => c.startsWith(`${nombre}=`)
 if (trozo === undefined) {
   return null;
 }
-return decodeURIComponent(trozo.split("=")[1]);
+return decodeURIComponent(trozo.slice(nombre.length +1));
 }
 
 // TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
 function borrarCookie(nombre) {
+  document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
 
 }
 
