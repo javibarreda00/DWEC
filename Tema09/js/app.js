@@ -345,7 +345,7 @@ formPrefs.addEventListener("submit", (e) => {
   mostrarPreferencias();
 });
 
-// Al escribir se quita el aviso de error
+
 nombre6.addEventListener("input", () => nombre6.classList.remove("is-invalid"));
 
 document.querySelector("#borrarPrefs").addEventListener("click", () => {
@@ -356,10 +356,5 @@ document.querySelector("#borrarPrefs").addEventListener("click", () => {
   console.log("Ejercicio 6 · cookies borradas");
   mostrarPreferencias();
 });
-
-// Al cargar la página: lo que haya guardado de la otra vez
-
-
-
 
 mostrarPreferencias();
