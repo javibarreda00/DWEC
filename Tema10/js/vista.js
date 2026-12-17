@@ -70,7 +70,7 @@ export function anotar(pedido) {
   }
 }
 
-
-// TODO (ejercicio 3): tu observador. Escribe y exporta la función firmar(pedido), que escriba en #firma
-//       «Te atiende [tu nombre] · 3 bebidas». Para el número de bebidas, usa cuantas(pedido), que está arriba.
-//       Pista: como en pintarContador, con document.querySelector("#firma").textContent = `…`;
+//Escrita y exportada la función firmar(pedido), que escribe en #firma, con te atiende Javier y el número de bebidas pedidas
+export function firmar(pedido) {
+  document.querySelector("#firma").textContent = `Te atiende Javier · ${cuantas(pedido)}`;
+}
