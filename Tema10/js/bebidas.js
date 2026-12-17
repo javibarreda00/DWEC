@@ -104,17 +104,19 @@ export function conNata(bebida) {
     }
   };
 }
-
-
-
-// TODO (ejercicio 2): tu extra. Elige uno que no esté en la carta (canela, hielo, caramelo, menta…)
-//   y copia conLeche cambiando tres cosas: el nombre de la función (conCanela, conHielo…),
-//   el texto que se añade al nombre (" con canela") y lo que suma al precio (como mucho, 0,50 €).
-
+//Elegido caramelo como nuevo extra y 0,50€ que se suma al precio
+export function conCaramelo(bebida) {
+  return {
+    nombre: `${bebida.nombre} con caramelo`,
+    precio() {
+      return bebida.precio() + 0.5;
+    }
+  };
+}
 
 // Aplica el decorador de un extra por su nombre (el value de la casilla de la carta)
 export function anadirExtra(bebida, extra) {
-  // TODO (ejercicio 2): añade tu extra al objeto, como los otros tres: canela: conCanela
-  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata };
+  // añadido  extra al objeto, como los otros tres: caramelo: conCaramelo
+  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata, caramelo: conCaramelo };
   return DECORADORES[extra](bebida);
 }
