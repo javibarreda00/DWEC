@@ -39,13 +39,17 @@ class Chocolate {
   precio() {
     return 1.5;
   }
+  //Nueva clase creada, clase especial con mi nombre y 0,60€ por las 6 letras de mi nombre
 }
+class Especial {
+  constructor() {
+    this.nombre = "Especial Javier";
+  }
 
-// TODO (ejercicio 2): tu bebida especial. Copia la clase Cafe y cámbiale tres cosas:
-//   · el nombre de la clase: Especial;
-//   · this.nombre: "Especial [tu nombre]", por ejemplo "Especial Lucía";
-//   · el precio: 1 € más 0,10 € por cada letra de tu primer nombre. Lucía tiene 5 letras: return 1.5;
-
+  precio() {
+    return 1.6;
+  }
+}
 
 // La Factoría: recibe el tipo como texto (el value de la carta) y devuelve la bebida.
 // Quien la llama no conoce las clases.
@@ -57,7 +61,10 @@ export function crearBebida(tipo) {
       return new Te();
     case "chocolate":
       return new Chocolate();
-    // TODO (ejercicio 2): case "especial": que devuelva tu bebida especial, como los de arriba.
+       //case "especial": ahora también devuelve el especial con mi nombre.
+    case "especial":
+      return new Especial();  
+   
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
       return null;
@@ -97,6 +104,8 @@ export function conNata(bebida) {
     }
   };
 }
+
+
 
 // TODO (ejercicio 2): tu extra. Elige uno que no esté en la carta (canela, hielo, caramelo, menta…)
 //   y copia conLeche cambiando tres cosas: el nombre de la función (conCanela, conHielo…),
