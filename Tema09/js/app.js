@@ -77,6 +77,8 @@ const etiquetaCtrl = document.querySelector("#ctrl");
 const etiquetaAlt = document.querySelector("#alt");
 const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
+const soloLetras = document.querySelector("#soloLetras");
+const avisoLetras = document.querySelector("#avisoLetras");
 
 // Ya está hecha: enciende (verde) o apaga la etiqueta de una tecla modificadora
 function marcar(etiqueta, pulsada) {
@@ -105,6 +107,8 @@ soloCifras.addEventListener("keydown", (e) => {
    }
 });
 
+
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     limpiarRegistro1();
@@ -115,7 +119,7 @@ document.addEventListener("keydown", (e) => {
     codigo.textContent = "_";
     marcar(etiquetaMayus, false);
     marcar(etiquetaCtrl, false);
-    marcar(etiquetaAlt, fale);
+    marcar(etiquetaAlt, false);
     console.log("Ejercicio 2 · Esc: registros y teclas limpiados");
   }
 });
@@ -220,11 +224,15 @@ ideas.addEventListener("click", (e) => {
     li.classList.toggle("text-bg-light");
     console.log("Ejercicio 4 · idea tachada")
   }
-  actualizrTotal();
+  actualizarTotal();
 });
 
 
+
+
 actualizarTotal();
+
+ 
 
 
 // ============================================================
@@ -238,7 +246,7 @@ const REGLAS = {
   telefono: /^[6789][0-9]{8}$/,
   matricula: /^[0-9]{4} ?[BCDFGHJKLMNPQRSTVWXYZ]{3}$/i,
   correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i
-};
+  };
 
 const comprobador = document.querySelector("#comprobador");
 const patron = document.querySelector("#patron");

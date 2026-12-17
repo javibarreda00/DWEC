@@ -82,6 +82,9 @@
             <label for="soloCifras" class="form-label small">Código postal: solo deja escribir cifras</label>
             <input type="text" id="soloCifras" class="form-control" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="18220">
             <div id="aviso2" class="form-text text-danger"></div>
+            <label for="soloLetras" class="form-label small mt-3">Solo letras: solo deja escribir letras</label>
+            <input type="text" id="soloLetras" class="form-control" autocomplete="off"  placeholder="Javier Barreda">
+            <div id="avisoLetras" class="form-text text-danger"></div>
           </div>
         </section>
       </div>
@@ -197,6 +200,7 @@
                       <div class="valid-feedback">Correcto.</div>
                       <div class="invalid-feedback">Algo como nombre@dominio.es.</div>
                     </div>
+                  </div>
                   </div>
                 </form>
                 <p class="small mt-2 mb-0">Expresión usada: <code id="patron">escribe en un campo</code></p>
